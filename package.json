@@ -1,0 +1,12 @@
+{
+  "name": "wp-blog-ai",
+  "version": "1.0.0",
+  "scripts": {
+    "start:server": "cd server && node index.js",
+    "start:client": "cd client && npm run dev",
+    "dev": "npx concurrently \"npm run start:server\" \"npm run start:client\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary color palette */
+  --color-primary-50: #fef2f2;
+  --color-primary-100: #fee2e2;
+  --color-primary-200: #fecaca;
+  --color-primary-300: #fca5a5;
+  --color-primary-400: #f87171;
+  --color-primary-500: #ef4444;
+  --color-primary-600: #dc2626;
+  --color-primary-700: #b91c1c;
+  --color-primary-800: #991b1b;
+  --color-primary-900: #7f1d1d;
+  --color-primary-950: #450a0a;
+  --color-primary: #dc2626;
+  --color-primary-hover: #b91c1c;
+
+  --color-accent: #111827;
+
+  --color-bg-deep: #F9FAFB;
+  --color-bg-card: #ffffff;
+  --color-bg-surface: #f8fafc;
+
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(0, 0, 0, 0.15);
+
+  --shadow-premium: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-glass: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    @apply antialiased text-slate-900;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  body {
+    @apply bg-bg-deep;
+  }
+
+  h1 {
+    @apply text-slate-900 font-bold tracking-tight;
+    font-weight: 700;
+  }
+
+  h2,
+  h3 {
+    @apply text-slate-900 font-semibold tracking-tight;
+    font-weight: 600;
+  }
+
+  p,
+  span,
+  div {
+    font-weight: 400;
+  }
+}
+
+@layer components {
+
+  /* Premium Containers */
+  .glass {
+    @apply bg-white border border-slate-200 rounded-2xl;
+  }
+
+  .glass-card {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-slate-300 shadow-md -translate-y-0.5;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-semibold transition-all duration-300 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:bg-primary-600 hover:-translate-y-0.5;
+  }
+
+  .btn-accent {
+    @apply bg-slate-900 text-white shadow-lg shadow-slate-900/20 hover:shadow-slate-900/40 hover:bg-slate-800 hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300;
+  }
+
+  .btn-ghost {
+    @apply text-slate-500 hover:text-slate-900 hover:bg-slate-100/50;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all duration-300;
+  }
+
+  /* Glowing effects */
+  .glow-primary {
+    @apply relative after:absolute after:inset-0 after:z-[-1] after:bg-primary/20 after:blur-3xl after:opacity-0 hover:after:opacity-100 transition-opacity duration-500;
+  }
+
+  /* Custom Prose styles for blog content */
+  .prose {
+    @apply max-w-none text-slate-700 leading-relaxed;
+  }
+
+  .prose h1 {
+    @apply text-4xl md:text-5xl font-bold mb-8 text-slate-900;
+  }
+
+  .prose h2 {
+    @apply text-2xl md:text-3xl font-semibold mt-12 mb-6 text-slate-900;
+  }
+
+  .prose h3 {
+    @apply text-xl md:text-2xl font-semibold mt-10 mb-4 text-slate-800;
+  }
+
+  .prose p {
+    @apply mb-6 text-lg;
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply mb-6 space-y-3;
+  }
+
+  .prose li {
+    @apply pl-2;
+  }
+
+  .prose strong {
+    @apply text-slate-900 font-semibold;
+  }
+
+  .prose blockquote {
+    @apply italic border-l-4 border-primary/50 pl-6 py-2 my-8 bg-primary/5 rounded-r-lg text-slate-600;
+  }
+
+  .prose a {
+    @apply text-primary hover:text-primary-700 underline decoration-primary/30 underline-offset-4 transition-all;
+  }
+
+  .prose code {
+    @apply px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded font-mono text-sm text-slate-800;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
